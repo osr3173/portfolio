@@ -138,7 +138,6 @@ export const experiences: Experience[] = [
       { label: "정의서 · 요구사항", sub: "회사 내부", owner: "given" },
       { label: "집계 SQL", sub: "IN / OUT 계열사별", owner: "me" },
       { label: "관리 화면", sub: "조회 · 목록 · 상세", owner: "me" },
-      { label: "권한 연결", sub: "기존 코드 수정", owner: "me" },
       { label: "값 대조", sub: "DB 결과 vs 화면", owner: "me" },
     ],
     tasks: [
@@ -147,19 +146,15 @@ export const experiences: Experience[] = [
         body: "호출 로그의 상태값으로 IN과 OUT을 나누고 계열사별 건수를 세는 SQL을 썼습니다. 쿼리는 기존 코드 방식대로 MyBatis XML에 작성했습니다.",
       },
       {
-        title: "관리 화면 조회 기능",
-        body: "기본으로 당일을 보여 주고, 달력으로 최근 7일 중 하루를 고를 수 있게 했습니다. 건수를 누르면 해당 API 목록이, 다시 누르면 상세가 뜹니다.",
-      },
-      {
-        title: "기능 먼저, 권한은 나중에",
-        body: "권한 확인을 잠시 끄고 조회 기능부터 만든 뒤, 기존 권한 코드를 가져와 이 화면에 맞게 고쳐 연결했습니다.",
-      },
-      {
         title: "DB 결과와 화면 값 대조",
         body: "같은 쿼리를 DB에서 직접 실행한 결과와 화면에 나온 값을 비교해 확인했습니다.",
       },
+      {
+        title: "관리 화면 조회 기능",
+        body: "기본으로 당일을 보여 주고, 달력으로 최근 7일 중 하루를 고를 수 있게 했습니다. 건수를 누르면 해당 API 목록이, 다시 누르면 상세가 뜹니다.",
+      },
     ],
-    notMine: ["로그인 · 권한 기능 자체 설계 (기존 코드 사용)"],
+    notMine: ["로그인 · 권한 (기존 구조를 그대로 사용)"],
     figure: { kind: "apiFlow", caption: "조회 흐름과 값을 대조한 지점 (다시 그린 그림)" },
     results: [
       { value: "최근 7일", label: "날짜 조회 범위 (기본 당일)" },
@@ -174,7 +169,7 @@ export const experiences: Experience[] = [
       me: "집계 SQL과 화면 코드를 직접 작성하고 값 대조",
     },
     disclosure: "회사망에서 작업해 원본 코드와 화면은 없습니다. 흐름만 다시 그렸습니다.",
-    stack: ["MySQL", "MyBatis XML", "Vue.js"],
+    stack: ["MySQL", "사용 환경: Java · MyBatis · Vue.js"],
   },
   {
     id: "esg",
