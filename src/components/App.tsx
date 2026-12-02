@@ -314,19 +314,28 @@ const ProfileSection: React.FC = () => (
       {profileGroups.map((g) => (
         <div key={g.label} className="py-5 grid md:grid-cols-[200px_1fr] gap-2">
           <h3 className="text-sm font-semibold text-[#1E40AF]">{g.label}</h3>
-          <div className="flex flex-wrap gap-2">
-            {g.items.map((it) =>
-              g.label === "써 본 도구" || g.label.startsWith("사용 환경") ? (
+          {g.kind === "chips" ? (
+            <div className="flex flex-wrap gap-2">
+              {g.items.map((it) => (
                 <span key={it} className="text-sm px-2.5 py-1 rounded bg-slate-100 text-slate-700">
                   {it}
                 </span>
-              ) : (
-                <p key={it} className="text-sm text-slate-700 w-full">
-                  {it}
-                </p>
-              )
-            )}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {g.items.map((e) => (
+                <div key={e.period + e.name} className="grid grid-cols-[140px_1fr] gap-3 text-sm">
+                  <span className="text-slate-500">{e.period}</span>
+                  <div>
+                    <p className={e.role ? "font-semibold text-slate-900" : "text-slate-700"}>{e.name}</p>
+                    {e.role && <p className="text-slate-700">{e.role}</p>}
+                    {e.line && <p className="text-slate-500">{e.line}</p>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       ))}
     </div>

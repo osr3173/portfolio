@@ -45,15 +45,15 @@ export const profile = {
 export const strengths = [
   {
     title: "데이터를 정리하는 기준 세우기",
-    body: "빈칸을 어떻게 채우느냐에 따라 결과가 달라지는 것을 보고, 빈칸 위치별로 처리 기준을 나눠 적용했습니다.",
+    body: "중간 빈칸을 0으로 채우면 고용이 급락한 것처럼 보이는 문제를 보고, 빈칸 위치별로 처리 기준을 나눠 적용했습니다.",
   },
   {
     title: "집계 쿼리와 화면 값 대조",
-    body: "계열사별 API 호출 건수를 집계하는 SQL을 쓰고, DB에서 직접 실행한 결과와 화면 값을 맞춰 봤습니다.",
+    body: "계열사별 API 호출 건수를 집계하는 SQL을 쓰고, DB 실행 결과, 서버 로그, 화면 값 세 곳을 맞춰 봤습니다.",
   },
   {
     title: "AI가 만든 결과물 검증",
-    body: "AI 코딩 도구가 짠 보고서 생성 서비스를 페이지별로 실행해 보고, 표가 비어 나오는 문제를 찾아 수정을 요청했습니다.",
+    body: "AI 코딩 도구로 만든 보고서 생성 서비스에 테스트 설문 약 20건을 넣어 기업명과 점수가 맞게 나오는지 확인하고, 이전 입력이 남는 문제와 Word 서류 생성 실패를 찾아 수정을 요청했습니다.",
   },
 ];
 
@@ -308,99 +308,98 @@ export const pastProjects = [
 
 export const timeline = [
   {
-    period: "2026.06 ~ 2026.08",
-    org: "미래기술학교",
-    role: "교육",
-    title: "제조업 특화 AI 전문가 양성과정",
-    line: "Python·pandas로 제조 데이터 전처리와 분석, 머신러닝 모델 평가",
-  },
-  {
-    period: "2026.04 ~ 2026.05",
-    org: "Salesforce",
-    role: "교육",
-    title: "Tableau Bootcamp 입문편 31기",
-    line: "계산식, 매개변수, 테이블 계산식, LOD를 쓰는 대시보드 제작",
-  },
-  {
     period: "2025.09",
     org: "코데이터솔루션",
     role: "프리랜서",
-    title: "ESG 보고서 자동화 서비스 마무리",
-    line: "경험 03",
+    title: "ESG 진단 보고서 자동화 마무리",
+    line: "인턴 때 맡은 ESG 보고서 자동 생성 서비스의 마무리 작업",
   },
   {
-    period: "2025.04 ~ 2025.08",
+    period: "2025.04 – 08",
     org: "코데이터솔루션 R&C팀",
     role: "인턴 (미래내일 일경험)",
-    title: "창업지원 데이터 정리, 대시보드 제작, ESG 보고서 서비스 검증",
-    line: "경험 01, 03, 04",
+    title: "창업지원 데이터 분석과 ESG 보고서 자동화",
+    line: "고용 시계열 빈칸 처리 기준 설정, 창업기업동향 브리핑 대시보드 제작, ESG 보고서 서비스 테스트 설문 약 20건 검증",
   },
   {
-    period: "2024.11 ~ 2024.12",
+    period: "2024.11 – 12",
     org: "하나금융TI Open플랫폼셀",
     role: "인턴 (미래내일 일경험)",
-    title: "API 호출 집계 SQL과 모니터링 화면",
-    line: "경험 02",
+    title: "금융 오픈 API 트래픽 모니터링",
+    line: "계열사별 IN·OUT 호출 건수 집계 SQL, 날짜 조회 표와 API 상세 모달, DB·서버 로그·화면 값 대조",
   },
   {
-    period: "2024.07 ~ 2024.08",
-    org: "부스트코스",
-    role: "교육",
-    title: "코칭스터디 Data Science 2024",
-    line: "Python 데이터 분석 학습과 프로젝트",
+    period: "2023.06",
+    org: "(주)SYP",
+    role: "경진대회",
+    title: "2023 특허 빅데이터 캡스톤 디자인 경진대회",
+    line: "장려상",
   },
   {
-    period: "2024.04 ~ 2024.08",
-    org: "코리아IT아카데미 인천점",
-    role: "교육",
-    title: "React · Spring 웹 개발 과정",
-    line: "웹 개발 팀 프로젝트",
-  },
-  {
-    period: "2024.01 ~ 2024.02",
-    org: "부스트코스",
-    role: "교육",
-    title: "Data Science Project 2024",
-    line: "Python 데이터 분석 프로젝트",
-  },
-  {
-    period: "2023.04 ~ 2023.05",
-    org: "지식재산교육&상용화센터",
-    role: "교육",
-    title: "2023 상반기 CIPC 특허 빅데이터 교육",
-    line: "특허 검색식 작성과 특허 데이터 분석·시각화",
-  },
-  {
-    period: "2022.03 ~ 2022.06",
-    org: "지식재산교육&상용화센터",
-    role: "교육",
-    title: "2022 상반기 CIPC 특허 빅데이터 교육",
-    line: "특허 검색식 작성과 특허 데이터 분석·시각화",
+    period: "2022.06",
+    org: "한국특허전략개발원",
+    role: "경진대회",
+    title: "2022 중부권 특허 빅데이터 경진대회",
+    line: "장려상",
   },
 ];
 
-export const profileGroups = [
+export type ProfileEntry = { period: string; name: string; role?: string; line?: string };
+
+export const profileGroups: (
+  | { label: string; kind: "entries"; items: ProfileEntry[] }
+  | { label: string; kind: "chips"; items: string[] }
+)[] = [
   {
-    label: "학력",
-    items: ["청주대학교 데이터사이언스학과 (2018.03 ~ 2024.08 졸업)"],
-  },
-  {
-    label: "자격",
-    items: ["SQLD (2026.03)", "ADsP (2023.11)"],
-  },
-  {
-    label: "수상",
+    label: "학력 · 교육",
+    kind: "entries",
     items: [
-      "2023 특허 빅데이터 캡스톤 디자인 경진대회 장려상 (2023.06)",
-      "2022 중부권 특허 빅데이터 경진대회 장려상 (2022.06)",
+      { period: "2018.03 – 2024.08", name: "청주대학교 데이터사이언스학과 졸업" },
+      { period: "2026.06 – 08", name: "미래기술학교 제조업 특화 AI 전문가 양성과정" },
+      { period: "2026.04 – 05", name: "Salesforce Tableau Bootcamp 입문편 31기" },
+      { period: "2024.07 – 08", name: "부스트코스 코칭스터디 Data Science 2024" },
+      { period: "2024.04 – 08", name: "코리아IT아카데미 인천점 React · Spring 웹 개발 과정" },
+      { period: "2024.01 – 02", name: "부스트코스 Data Science Projects 2024" },
+      { period: "2023.04 – 05", name: "CIPC 특허 빅데이터 교육 (2023 상반기)" },
+      { period: "2022.03 – 06", name: "CIPC 특허 빅데이터 교육 (2022 상반기)" },
     ],
   },
   {
-    label: "써 본 도구",
-    items: ["Python", "pandas", "SQL · MySQL", "scikit-learn", "Matplotlib", "Tableau", "Figma", "GitHub", "React"],
+    label: "경력",
+    kind: "entries",
+    items: [
+      {
+        period: "2025.04 – 09",
+        name: "코데이터솔루션",
+        role: "R&C팀 인턴 (2025.04 – 08), 프리랜서 (2025.09)",
+        line: "창업지원 데이터 분석, 대시보드 제작, ESG 보고서 자동화",
+      },
+      {
+        period: "2024.11 – 12",
+        name: "하나금융TI",
+        role: "Open플랫폼셀 인턴",
+        line: "API 호출 집계 SQL과 모니터링 화면",
+      },
+    ],
+  },
+  {
+    label: "자격",
+    kind: "chips",
+    items: ["SQLD (2026.03)", "ADsP (2023.11)"],
+  },
+  {
+    label: "기획 · 협업",
+    kind: "chips",
+    items: ["Figma", "GitHub"],
+  },
+  {
+    label: "개발 · 데이터",
+    kind: "chips",
+    items: ["Python", "pandas", "SQL · MySQL", "scikit-learn", "Matplotlib", "Tableau", "Vue.js", "Cursor"],
   },
   {
     label: "사용 환경 (함께 일한 환경)",
-    items: ["Vue.js", "MyBatis", "Flask", "Celery · Redis", "Cursor"],
+    kind: "chips",
+    items: ["Java · Spring Boot", "MyBatis", "Flask", "Celery · Redis"],
   },
 ];
