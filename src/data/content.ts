@@ -292,14 +292,6 @@ export const experiences: Experience[] = [
 
 export const pastProjects = [
   {
-    period: "2024.04 ~ 2024.08",
-    where: "코리아IT아카데미 교육 과정",
-    title: "밀키트 판매 매장 검색 사이트",
-    body: "매장 검색, 위치와 재고 확인, 리뷰 작성, 관리자 매장 관리 기능이 있는 웹사이트",
-    stack: "React · Spring Boot · MySQL · Azure",
-    links: [{ label: "코드", href: "https://github.com/osr3173/Bechef_Front" }],
-  },
-  {
     period: "",
     where: "Kaggle",
     title: "대출 승인 예측",
