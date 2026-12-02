@@ -295,7 +295,7 @@ export const pastProjects = [
     period: "",
     where: "Kaggle",
     title: "대출 승인 예측",
-    body: "소득, 근속 연수, 주택 소유 여부 등으로 대출 승인 여부를 분류. 불균형 데이터에 SMOTE를 쓰고 여러 모델을 비교해 XGBoost 사용, 점수 0.85611",
+    body: "소득, 근속 연수, 주택 소유 여부 등으로 대출 상태(loan_status)를 분류. 기한 내 최고 점수(AUC) 0.85958. 이후 내부 검증(0.945)과 점수 차이를 추적해 학습·평가·제출 데이터의 전처리 불일치와 확률 대신 0/1을 제출한 문제를 찾아 고쳤고, 기한 뒤 제출로 0.948 확인",
     stack: "Python · scikit-learn · XGBoost",
     links: [
       {
