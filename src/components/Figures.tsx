@@ -133,7 +133,7 @@ const ApiFlow: React.FC = () => (
   <svg viewBox="0 0 560 200" className="w-full h-auto" role="img" aria-label="조회 흐름과 대조 지점">
     <Defs />
     <Box x={0} y={20} w={120} label="관리 화면" sub="날짜 선택 · 건수" tone="me" />
-    <Box x={145} y={20} w={120} label="조회 API" sub="기존 권한 코드 연결" />
+    <Box x={145} y={20} w={120} label="조회 API" sub="날짜 조건 전달" />
     <Box x={290} y={20} w={120} label="집계 SQL" sub="상태값 IN / OUT" tone="me" />
     <Box x={435} y={20} w={120} label="호출 로그 DB" />
     <Arrow x1={120} y1={47} x2={143} y2={47} />
