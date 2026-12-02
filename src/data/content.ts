@@ -77,7 +77,7 @@ export const experiences: Experience[] = [
       { label: "지원 기록", sub: "약 7.8만 건", owner: "given" },
       { label: "대상 선정", sub: "중복 제거 · 값 기준", owner: "me" },
       { label: "빈칸 처리", sub: "위치별 기준", owner: "me" },
-      { label: "군집분석", sub: "유형 나누기", owner: "team" },
+      { label: "군집분석", sub: "동기 인턴 · AI 활용", owner: "team" },
       { label: "결과 해석", sub: "유형별 특성", owner: "team" },
     ],
     tasks: [
@@ -98,7 +98,7 @@ export const experiences: Experience[] = [
         body: "첫 기록 이전은 0, 중간 빈칸은 선형보간, 마지막 기록 이후는 비워 두는 기준으로 바꿨습니다. 대상 기준도 값 2개 이상으로 바꿔 27,181개 기업을 군집분석 입력으로 정리했습니다.",
       },
     ],
-    notMine: ["원본 데이터 수집", "군집분석 방법 선택과 결과 해석 (팀 작업, 이 카드에서는 다루지 않음)"],
+    notMine: ["원본 데이터 수집", "군집 결과 해석 (이 카드에서는 다루지 않음)"],
     figure: {
       kind: "gapFill",
       caption: "한 기업의 고용 기록 예시 (가짜 값). 같은 빈칸이라도 어떻게 채우느냐에 따라 추세가 달라집니다.",
@@ -113,8 +113,8 @@ export const experiences: Experience[] = [
       "지금이라면 처리 기준과 바꾼 이유를 처음부터 문서로 남기고, 처리 전후 결과를 숫자로 비교해 두겠습니다.",
     ],
     aiAndMe: {
-      ai: "결측 처리 방법을 찾을 때 참고 자료와 함께 생성형 AI를 참고",
-      me: "처리 기준을 정해 노트북에서 직접 적용하고 0 채움 결과와 비교",
+      ai: "군집분석(DTW)은 동기 인턴들과 함께 생성형 AI를 활용해 진행",
+      me: "분석 대상 선정, 빈칸 처리 기준 적용과 0 채움 결과 비교",
     },
     disclosure: "회사 데이터라 원본과 코드는 공개하지 않습니다. 그림은 처리 규칙을 설명하려고 가짜 값으로 다시 그린 것입니다.",
     stack: ["Python", "pandas", "Jupyter"],
