@@ -1,5 +1,5 @@
 # portfolio
- https://osr3173.github.io/portfolio/?v=1
+ https://osr3173.github.io/portfolio
 
 
 # Getting Started with Create React App
