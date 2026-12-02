@@ -128,7 +128,7 @@ export const experiences: Experience[] = [
     title: "금융 오픈 API 트래픽 모니터링",
     summary:
       "그룹 계열사와 고객사·협력사 사이의 API 호출 IN·OUT 건수를 보는 조회 표를 집계 SQL부터 화면까지 만들고, DB에서 직접 낸 값과 화면 값을 맞춰 봤습니다.",
-    tags: ["SQL 집계", "값 대조", "MySQL"],
+    tags: ["값 대조", "SQL 집계", "조회 화면"],
     metric: { value: "SQL → 화면", label: "집계 쿼리부터 조회 화면까지" },
     overview: [
       "그룹 계열사와 고객사·협력사 사이에 오가는 API 호출 현황을 한 화면에서 보며 트래픽을 관리하기 위한 기능이었습니다.",
@@ -169,7 +169,7 @@ export const experiences: Experience[] = [
       me: "집계 SQL과 화면 코드를 직접 작성하고 값 대조",
     },
     disclosure: "회사망에서 작업해 원본 코드와 화면은 없습니다. 흐름만 다시 그렸습니다.",
-    stack: ["MySQL", "사용 환경: Java · MyBatis · Vue.js"],
+    stack: ["SQL (MySQL)", "Vue.js", "사용 환경: Java · MyBatis"],
   },
   {
     id: "esg",
