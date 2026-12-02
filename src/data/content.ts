@@ -246,19 +246,19 @@ export const experiences: Experience[] = [
     metric: { value: "4개", label: "구성안 비교로 정한 화면 구조" },
     overview: [
       "엑셀로 보던 월별 창업 통계를 한눈에 볼 수 있게 해 달라는 요청으로 만든 대시보드입니다.",
-      "구성안을 비교해 화면 구조를 정하고 브리핑 대시보드를 직접 만들었으며, 나머지 화면은 Figma로 구성과 KPI를 기획했습니다.",
+      "동기 인턴들과 구성안을 비교해 화면 구조를 정했고, 저는 브리핑 대시보드를 직접 만들었습니다. 나머지 화면은 Figma로 구성과 KPI를 기획했습니다.",
     ],
     flow: [
       { label: "엑셀 통계", sub: "기존 방식", owner: "given" },
       { label: "데이터 변환", sub: "변환 프로그램", owner: "team" },
-      { label: "구성안 비교", sub: "Figma · 팀 협의", owner: "me" },
+      { label: "구성안 비교", sub: "Figma · 동기와 함께", owner: "me" },
       { label: "브리핑 화면", sub: "연도별 · 월별", owner: "me" },
       { label: "성별·연령·지역", sub: "기획만 참여", owner: "team" },
     ],
     tasks: [
       {
         title: "구성안 비교로 구조 정하기",
-        body: "Figma로 구성안을 여러 개 만들어 팀원과 비교하고, 브리핑·성별·연령·지역 4종 구조로 정했습니다.",
+        body: "동기 인턴들과 Figma를 공유하며 구성안을 여러 개 만들어 비교하고, 브리핑·성별·연령·지역 4종 구조와 화면 레이아웃을 함께 정했습니다.",
       },
       {
         title: "브리핑 KPI 선정",
