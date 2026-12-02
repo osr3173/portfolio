@@ -351,10 +351,16 @@ export const profileGroups: (
   | { label: string; kind: "chips"; items: string[] }
 )[] = [
   {
-    label: "학력 · 교육",
+    label: "학력",
     kind: "entries",
     items: [
       { period: "2018.03 – 2024.08", name: "청주대학교 데이터사이언스학과 졸업" },
+    ],
+  },
+  {
+    label: "교육",
+    kind: "entries",
+    items: [
       { period: "2026.06 – 08", name: "미래기술학교 제조업 특화 AI 전문가 양성과정" },
       { period: "2026.04 – 05", name: "Salesforce Tableau Bootcamp 입문편 31기" },
       { period: "2024.07 – 08", name: "부스트코스 코칭스터디 Data Science 2024" },
