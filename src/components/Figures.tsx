@@ -153,29 +153,132 @@ const ApiFlow: React.FC = () => (
   </svg>
 );
 
-const DashWire: React.FC = () => {
-  const kpis = ["창업 기업 수", "전년·전월 대비", "최대 업종", "수도권 비율", "청년 기업 수", "여성 기업 수"];
+const Donut: React.FC<{ cx: number; cy: number; part: number }> = ({ cx, cy, part }) => {
+  const r = 17;
+  const c = 2 * Math.PI * r;
   return (
-    <svg viewBox="0 0 560 230" className="w-full h-auto" role="img" aria-label="브리핑 화면 구조 예시">
-      <rect x={0} y={0} width={560} height={230} rx={10} fill="#F8FAFC" stroke="#E2E8F0" />
-      <text x={16} y={26} fontSize="13" fill={INK} fontWeight={600}>창업기업동향 브리핑</text>
-      <rect x={400} y={10} width={70} height={24} rx={12} fill={BLUE} />
-      <text x={435} y={26} fontSize="11" fill="#fff" textAnchor="middle">연도별</text>
-      <rect x={476} y={10} width={70} height={24} rx={12} fill="#fff" stroke={BLUE} />
-      <text x={511} y={26} fontSize="11" fill={BLUE} textAnchor="middle">월별</text>
-      {kpis.map((k, i) => {
-        const x = 16 + (i % 3) * 178;
-        const y = 46 + Math.floor(i / 3) * 56;
-        return (
-          <g key={k}>
-            <rect x={x} y={y} width={166} height={46} rx={6} fill="#fff" stroke="#E2E8F0" />
-            <text x={x + 10} y={y + 18} fontSize="10.5" fill="#64748B">{k}</text>
-            <text x={x + 10} y={y + 36} fontSize="14" fill={INK} fontWeight={600}>0,000</text>
-          </g>
-        );
-      })}
-      {[38, 52, 30, 61, 45, 70, 56, 64, 48, 74, 66, 80].map((v, i) => (
-        <rect key={i} x={24 + i * 44} y={214 - v * 0.7} width={26} height={v * 0.7} rx={3} fill={i === 11 ? BLUE : "#BFDBFE"} />
+    <g>
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke="#BFDBFE" strokeWidth={8} />
+      <circle
+        cx={cx}
+        cy={cy}
+        r={r}
+        fill="none"
+        stroke={BLUE}
+        strokeWidth={8}
+        strokeDasharray={`${c * part} ${c}`}
+        transform={`rotate(-90 ${cx} ${cy})`}
+      />
+    </g>
+  );
+};
+
+const Panel: React.FC<{ x: number; y: number; w: number; h: number; title?: string }> = ({ x, y, w, h, title }) => (
+  <g>
+    <rect x={x} y={y} width={w} height={h} rx={5} fill="#fff" stroke="#E2E8F0" />
+    {title && (
+      <text x={x + 6} y={y + 12} fontSize="7.5" fill="#64748B">
+        {title}
+      </text>
+    )}
+  </g>
+);
+
+// 실제 화면 배치를 가짜 값으로 다시 그린 그림. 수치·로고는 넣지 않는다.
+const DashWire: React.FC = () => {
+  const kpis = ["창업 기업 수", "청년 기업 수", "여성 기업 수", "수도권 기업 수"];
+  const menu = ["브리핑", "성별", "연령", "지역"];
+  const years = [44, 50, 56, 52, 64, 58, 54, 50, 47];
+  const donuts = ["기업형태 비율", "대표자 성별", "대표자 연령", "수도권 비율"];
+  return (
+    <svg viewBox="0 0 560 340" className="w-full h-auto" role="img" aria-label="브리핑 대시보드 화면 구성 (가짜 값)">
+      <rect x={0} y={0} width={560} height={340} rx={8} fill="#F8FAFC" stroke="#E2E8F0" />
+      {/* 왼쪽 메뉴 */}
+      <rect x={0} y={0} width={78} height={340} rx={8} fill="#1E293B" />
+      <rect x={10} y={12} width={30} height={12} rx={3} fill="#475569" />
+      {menu.map((m, i) => (
+        <g key={m}>
+          {i === 0 && <rect x={6} y={50} width={66} height={18} rx={4} fill={BLUE} />}
+          <text x={22} y={63 + i * 24} fontSize="9" fill="#fff">
+            {m}
+          </text>
+        </g>
+      ))}
+      <rect x={8} y={272} width={62} height={16} rx={4} fill="none" stroke="#64748B" />
+      <text x={39} y={283} fontSize="7" fill="#CBD5E1" textAnchor="middle">묶음 업종 포함</text>
+      <rect x={8} y={292} width={62} height={16} rx={4} fill={BLUE} />
+      <text x={39} y={303} fontSize="7" fill="#fff" textAnchor="middle">묶음 업종 제외</text>
+      <text x={39} y={326} fontSize="7" fill="#94A3B8" textAnchor="middle">ⓘ 도움말</text>
+
+      {/* 머리말과 필터 */}
+      <text x={90} y={24} fontSize="12" fill={INK} fontWeight={700}>창업기업동향</text>
+      {["연도", "업종 대분류", "업종 중분류"].map((f, i) => (
+        <g key={f}>
+          <text x={300 + i * 78} y={11} fontSize="6.5" fill="#64748B">{f}</text>
+          <rect x={300 + i * 78} y={14} width={70} height={13} rx={2} fill="#fff" stroke="#CBD5E1" />
+          <text x={304 + i * 78} y={24} fontSize="7" fill="#94A3B8">(전체) ▾</text>
+        </g>
+      ))}
+      <circle cx={542} cy={20} r={6} fill="none" stroke="#64748B" strokeWidth={1.5} />
+
+      {/* KPI 카드 */}
+      {kpis.map((k, i) => (
+        <g key={k}>
+          <rect x={88 + i * 90} y={36} width={84} height={38} rx={5} fill={BLUE} />
+          <text x={94 + i * 90} y={49} fontSize="7.5" fill="#DBEAFE">{k}</text>
+          <text x={130 + i * 90} y={66} fontSize="12" fill="#fff" fontWeight={700} textAnchor="middle">0,000</text>
+        </g>
+      ))}
+      <rect x={448} y={36} width={104} height={38} rx={5} fill={BLUE} />
+      <text x={454} y={49} fontSize="7.5" fill="#DBEAFE">업종 Top</text>
+      <text x={500} y={66} fontSize="11" fill="#fff" fontWeight={700} textAnchor="middle">○○업</text>
+
+      {/* 가운데 줄 */}
+      <Panel x={88} y={82} w={130} h={118} title="지역별 창업 기업 수" />
+      {[46, 34, 16, 14, 13, 11, 10].map((v, i) => (
+        <g key={i}>
+          <text x={94} y={109 + i * 12} fontSize="6.5" fill="#64748B">지역{i + 1}</text>
+          <rect x={114} y={103 + i * 12} width={v * 0.7} height={7} fill={i < 2 ? BLUE : "#BFDBFE"} />
+        </g>
+      ))}
+      <path d="M176 104 q18 -8 24 8 q10 14 4 34 q-4 22 -20 30 q-14 4 -14 -14 q-6 -18 0 -34 q-2 -16 6 -24 z" fill="#BFDBFE" />
+      <circle cx={182} cy={122} r={9} fill={BLUE} />
+
+      <Panel x={224} y={82} w={232} h={118} title="연도별 기업 수" />
+      {years.map((v, i) => (
+        <rect key={i} x={236 + i * 24} y={190 - v} width={16} height={v} fill={BLUE} opacity={i % 3 === 0 ? 0.7 : 1} />
+      ))}
+      <polyline
+        points={years.map((v, i) => `${244 + i * 24},${178 - v * 0.9 + (i % 2) * 6}`).join(" ")}
+        fill="none"
+        stroke="#0F172A"
+        strokeWidth={1.2}
+      />
+
+      <Panel x={462} y={82} w={90} h={118} />
+      <rect x={468} y={88} width={36} height={13} rx={6.5} fill={BLUE} />
+      <text x={486} y={97.5} fontSize="7.5" fill="#fff" textAnchor="middle">연도</text>
+      <rect x={510} y={88} width={36} height={13} rx={6.5} fill="#fff" stroke={BLUE} />
+      <text x={528} y={97.5} fontSize="7.5" fill={BLUE} textAnchor="middle">월</text>
+      {[1, 1, 0, 1, 0, 0, 0].map((up, i) => (
+        <g key={i}>
+          <text x={470} y={116 + i * 12} fontSize="7" fill="#64748B">20XX</text>
+          <text x={544} y={116 + i * 12} fontSize="7" fill={up ? BLUE : "#DC2626"} textAnchor="end">
+            {up ? "▲" : "▼"} 0.0%
+          </text>
+        </g>
+      ))}
+
+      {/* 아래 줄 */}
+      <Panel x={88} y={208} w={150} h={124} title="업종별 기업 수" />
+      {[100, 96, 92, 84, 82, 80, 78, 74, 70, 66, 60].map((v, i) => (
+        <rect key={i} x={128} y={226 + i * 9} width={v} height={6} fill={i < 2 ? BLUE : "#BFDBFE"} />
+      ))}
+      {donuts.map((d, i) => (
+        <g key={d}>
+          <Panel x={244 + i * 78} y={208} w={73} h={124} title={d} />
+          <Donut cx={280 + i * 78} cy={282} part={[0.9, 0.54, 0.28, 0.55][i]} />
+        </g>
       ))}
     </svg>
   );
