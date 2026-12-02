@@ -304,19 +304,6 @@ export const pastProjects = [
       },
     ],
   },
-  {
-    period: "",
-    where: "",
-    title: "외국인 여행 트렌드 분석",
-    body: "외국인의 국내 여행·관광 데이터를 분석하고 가설을 세워 검증",
-    stack: "Python · pandas · Seaborn · Canva",
-    links: [
-      {
-        label: "발표 자료",
-        href: "https://www.canva.com/design/DAGKEdtsnhw/oF3LO9t5pOpl4IGfJ7Uu1A/view",
-      },
-    ],
-  },
 ];
 
 export const timeline = [
