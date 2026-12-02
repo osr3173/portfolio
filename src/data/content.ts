@@ -143,7 +143,7 @@ export const experiences: Experience[] = [
     tasks: [
       {
         title: "IN / OUT 호출 집계 SQL",
-        body: "표 화면의 달력에서 고른 날짜를 WHERE 조건으로 걸어 그날 호출만 남기고, 계열사별로 GROUP BY해 상태값(IN / OUT)마다 건수를 셌습니다. 쿼리는 기존 코드 방식대로 MyBatis XML에 작성했습니다.",
+        body: "표 화면의 달력에서 고른 날짜를 WHERE 조건으로 걸어 그날 호출만 남기고, 회사 정의 테이블과 회사 코드로 JOIN해 회사 정보를 붙인 뒤, 계열사별로 GROUP BY해 상태값(IN / OUT)마다 건수를 셌습니다. 쿼리는 기존 코드 방식대로 MyBatis XML에 작성했습니다.",
       },
       {
         title: "DB 결과와 화면 값 대조",
