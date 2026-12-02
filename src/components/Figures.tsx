@@ -130,22 +130,25 @@ const Defs = () => (
 );
 
 const ApiFlow: React.FC = () => (
-  <svg viewBox="0 0 560 200" className="w-full h-auto" role="img" aria-label="조회 흐름과 대조 지점">
+  <svg viewBox="0 0 560 210" className="w-full h-auto" role="img" aria-label="조회 흐름과 3지점 대조">
     <Defs />
-    <Box x={0} y={20} w={120} label="관리 화면" sub="날짜 선택 · 건수" tone="me" />
-    <Box x={145} y={20} w={120} label="조회 API" sub="날짜 조건 전달" />
-    <Box x={290} y={20} w={120} label="집계 SQL" sub="상태값 IN / OUT" tone="me" />
+    <Box x={0} y={20} w={120} label="관리 화면" sub="날짜 선택 · 표" tone="me" />
+    <Box x={145} y={20} w={120} label="조회 API" sub="Spring Boot" />
+    <Box x={290} y={20} w={120} label="집계 SQL" sub="JOIN · GROUP BY" tone="me" />
     <Box x={435} y={20} w={120} label="호출 로그 DB" />
     <Arrow x1={120} y1={47} x2={143} y2={47} />
     <Arrow x1={265} y1={47} x2={288} y2={47} />
     <Arrow x1={410} y1={47} x2={433} y2={47} />
-    <Box x={435} y={130} w={120} label="DB에서 직접 실행" sub="같은 쿼리" tone="me" />
-    <Arrow x1={495} y1={74} x2={495} y2={128} dashed />
-    <Arrow x1={433} y1={157} x2={70} y2={157} dashed />
-    <Arrow x1={60} y1={157} x2={60} y2={76} dashed />
-    <rect x={190} y={143} width={150} height={28} rx={14} fill="#fff" stroke={BLUE} />
-    <text x={265} y={161} fontSize="12" fill={BLUE} textAnchor="middle" fontWeight={600}>
-      화면 값과 대조
+    <line x1={60} y1={76} x2={60} y2={140} stroke={GRAY} strokeWidth={1.5} strokeDasharray="4 4" />
+    <line x1={205} y1={76} x2={205} y2={140} stroke={GRAY} strokeWidth={1.5} strokeDasharray="4 4" />
+    <line x1={495} y1={76} x2={495} y2={140} stroke={GRAY} strokeWidth={1.5} strokeDasharray="4 4" />
+    <text x={60} y={156} fontSize="11" fill={INK} textAnchor="middle">③ 화면 값</text>
+    <text x={205} y={156} fontSize="11" fill={INK} textAnchor="middle">② 서버 로그</text>
+    <text x={495} y={156} fontSize="11" fill={INK} textAnchor="middle">① DB 직접 실행</text>
+    <line x1={20} y1={172} x2={540} y2={172} stroke={BLUE} strokeWidth={1.5} />
+    <rect x={190} y={160} width={180} height={26} rx={13} fill="#fff" stroke={BLUE} />
+    <text x={280} y={177} fontSize="12" fill={BLUE} textAnchor="middle" fontWeight={600}>
+      세 지점 값 일치 확인
     </text>
   </svg>
 );

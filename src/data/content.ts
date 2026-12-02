@@ -159,7 +159,7 @@ export const experiences: Experience[] = [
       },
     ],
     notMine: ["로그인 · 권한 (기존 구조를 그대로 사용)"],
-    figure: { kind: "apiFlow", caption: "조회 흐름과 값을 대조한 지점 (다시 그린 그림)" },
+    figure: { kind: "apiFlow", caption: "조회 흐름과 값을 대조한 세 지점 (다시 그린 그림)" },
     results: [
       { value: "3지점", label: "DB · 서버 로그 · 화면 값 일치 확인" },
       { value: "7일", label: "달력 선택 범위 (기본 오늘)" },
