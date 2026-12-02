@@ -62,7 +62,7 @@ export const experiences: Experience[] = [
     org: "코데이터솔루션 R&C팀",
     program: "미래내일 일경험 인턴",
     period: "2025.06",
-    title: "창업지원 참여 기업 고용 시계열 결측 처리",
+    title: "창업기업 고용 성장 유형 분석",
     summary:
       "빈칸을 모두 0으로 채우던 처리를 빈칸 위치별 기준으로 바꿔, 군집분석에 넣을 기업별 고용 데이터를 준비했습니다.",
     tags: ["데이터 정리", "결측 처리", "Python · pandas"],
@@ -106,7 +106,7 @@ export const experiences: Experience[] = [
     org: "하나금융TI Open플랫폼셀",
     program: "미래내일 일경험 인턴",
     period: "2024.11 ~ 2024.12",
-    title: "금융 오픈 API 플랫폼 계열사별 호출 모니터링",
+    title: "금융 오픈 API 트래픽 모니터링",
     summary:
       "API 호출 로그를 계열사별로 집계하는 SQL과 조회 화면을 만들고, DB에서 직접 낸 결과와 화면 값을 맞춰 봤습니다.",
     tags: ["SQL 집계", "값 대조", "MySQL"],
@@ -141,7 +141,7 @@ export const experiences: Experience[] = [
     org: "코데이터솔루션 R&C팀",
     program: "미래내일 일경험 인턴",
     period: "2025.07 ~ 2025.08",
-    title: "ESG 진단 보고서 자동 생성 서비스 검증",
+    title: "ESG 진단 보고서 자동화",
     summary:
       "AI 코딩 도구로 만든 보고서 생성 서비스를 페이지별로 실행해 입력과 결과를 대조하고, 표가 비어 나오는 문제를 찾아 수정을 요청했습니다.",
     tags: ["AI 결과물 검증", "업무 자동화", "Cursor"],
@@ -186,7 +186,7 @@ export const experiences: Experience[] = [
     org: "코데이터솔루션 R&C팀",
     program: "미래내일 일경험 인턴",
     period: "2025.04 ~ 2025.06",
-    title: "월별 창업 통계 브리핑 대시보드",
+    title: "창업기업동향 브리핑 대시보드",
     summary:
       "구성안을 여러 개 만들어 비교한 뒤 화면 구조를 정하고, 연도별·월별 브리핑 화면을 Tableau로 직접 만들었습니다.",
     tags: ["지표 정의", "Tableau", "Figma"],
