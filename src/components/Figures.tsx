@@ -1,5 +1,5 @@
 import React from "react";
-import { FigureKind } from "../data/content";
+import { FigureKind, Owner } from "../data/content";
 
 // 모든 값은 설명용 가짜 값이다. 회사 데이터가 아니다.
 
@@ -150,27 +150,6 @@ const ApiFlow: React.FC = () => (
   </svg>
 );
 
-const AiFlow: React.FC = () => (
-  <svg viewBox="0 0 560 210" className="w-full h-auto" role="img" aria-label="AI와 내가 맡은 단계">
-    <Defs />
-    <Box x={0} y={30} w={120} label="흐름·기능 정리" sub="Figma · 나" tone="me" />
-    <Box x={145} y={30} w={120} label="코드 작성" sub="Cursor · AI" tone="ai" />
-    <Box x={290} y={30} w={120} label="페이지별 실행" sub="입력과 결과 대조 · 나" tone="me" />
-    <Box x={435} y={30} w={120} label="문제 정리" sub="빈 칸 · 자리표시 · 나" tone="me" />
-    <Arrow x1={120} y1={57} x2={143} y2={57} />
-    <Arrow x1={265} y1={57} x2={288} y2={57} />
-    <Arrow x1={410} y1={57} x2={433} y2={57} />
-    <path d="M 495 84 L 495 150 L 205 150 L 205 86" fill="none" stroke={GRAY} strokeWidth={1.5} strokeDasharray="4 4" markerEnd="url(#arrow)" />
-    <text x={350} y={142} fontSize="12" fill={INK} textAnchor="middle">
-      수정 요청 → 다시 실행해 확인 (반복)
-    </text>
-    <rect x={0} y={178} width={14} height={14} rx={3} fill="#EFF6FF" stroke={BLUE} />
-    <text x={20} y={190} fontSize="11" fill={INK}>내가 한 단계</text>
-    <rect x={110} y={178} width={14} height={14} rx={3} fill="#FFFBEB" stroke={AMBER} />
-    <text x={130} y={190} fontSize="11" fill={INK}>AI가 한 단계</text>
-  </svg>
-);
-
 const DashWire: React.FC = () => {
   const kpis = ["창업 기업 수", "전년·전월 대비", "최대 업종", "수도권 비율", "청년 기업 수", "여성 기업 수"];
   return (
@@ -205,11 +184,60 @@ const Figure: React.FC<{ kind: FigureKind }> = ({ kind }) => {
       return <GapFill />;
     case "apiFlow":
       return <ApiFlow />;
-    case "aiFlow":
-      return <AiFlow />;
     case "dashWire":
       return <DashWire />;
   }
 };
 
 export default Figure;
+
+const ownerStyle: Record<Owner, { fill: string; stroke: string; tag: string; tagColor: string }> = {
+  me: { fill: "#EFF6FF", stroke: BLUE, tag: "나", tagColor: BLUE },
+  team: { fill: "#F1F5F9", stroke: GRAY, tag: "팀", tagColor: "#64748B" },
+  ai: { fill: "#FFFBEB", stroke: AMBER, tag: "AI", tagColor: AMBER },
+  given: { fill: "#FFFFFF", stroke: "#CBD5E1", tag: "기존", tagColor: "#94A3B8" },
+};
+
+export const OwnerFlow: React.FC<{ steps: { label: string; sub?: string; owner: Owner }[] }> = ({ steps }) => {
+  const n = steps.length;
+  const gap = 14;
+  const w = (560 - gap * (n - 1)) / n;
+  const used = Array.from(new Set(steps.map((s) => s.owner)));
+  return (
+    <svg viewBox="0 0 560 120" className="w-full h-auto" role="img" aria-label="단계별 담당">
+      <Defs />
+      {steps.map((s, i) => {
+        const x = i * (w + gap);
+        const st = ownerStyle[s.owner];
+        return (
+          <g key={s.label}>
+            <rect x={x} y={12} width={w} height={64} rx={8} fill={st.fill} stroke={st.stroke} strokeWidth={1.5} />
+            <text x={x + 8} y={28} fontSize="10" fill={st.tagColor} fontWeight={700}>
+              {st.tag}
+            </text>
+            <text x={x + w / 2} y={48} fontSize="12" fill={INK} textAnchor="middle" fontWeight={600}>
+              {s.label}
+            </text>
+            {s.sub && (
+              <text x={x + w / 2} y={65} fontSize="10" fill="#64748B" textAnchor="middle">
+                {s.sub}
+              </text>
+            )}
+            {i < n - 1 && <Arrow x1={x + w + 1} y1={44} x2={x + w + gap - 1} y2={44} />}
+          </g>
+        );
+      })}
+      {used.map((o, i) => {
+        const st = ownerStyle[o];
+        return (
+          <g key={o}>
+            <rect x={i * 100} y={96} width={14} height={14} rx={3} fill={st.fill} stroke={st.stroke} />
+            <text x={i * 100 + 20} y={108} fontSize="11" fill={INK}>
+              {o === "me" ? "내가 한 단계" : o === "team" ? "팀" : o === "ai" ? "AI" : "기존"}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+};

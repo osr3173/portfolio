@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Figure from "./Figures";
+import Figure, { OwnerFlow } from "./Figures";
 import {
   Experience,
   experiences,
@@ -98,7 +98,7 @@ const ExperienceCard: React.FC<{ e: Experience; onOpen: () => void }> = ({ e, on
   >
     <p className="text-xs font-semibold text-[#1E40AF] mb-3">EXPERIENCE {e.no}</p>
     <p className="text-xs text-slate-500 mb-1">
-      {e.org} · {e.period}
+      {e.period} · {e.org} · {e.role}
     </p>
     <h3 className="text-lg font-bold text-slate-900 mb-3">{e.title}</h3>
     <p className="text-sm text-slate-600 leading-relaxed mb-5 flex-grow">{e.summary}</p>
@@ -119,19 +119,11 @@ const ExperienceCard: React.FC<{ e: Experience; onOpen: () => void }> = ({ e, on
   </button>
 );
 
-const Block: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
-  <div className="py-5 border-t border-slate-200 grid md:grid-cols-[140px_1fr] gap-2 md:gap-6">
-    <h4 className="text-sm font-semibold text-[#1E40AF]">{title}</h4>
-    <div className="text-sm text-slate-700 leading-relaxed">{children}</div>
-  </div>
-);
-
-const List: React.FC<{ items: string[] }> = ({ items }) => (
-  <ul className="list-disc ml-4 space-y-1">
-    {items.map((it) => (
-      <li key={it}>{it}</li>
-    ))}
-  </ul>
+const DetailSection: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
+  <section className="pt-8 mt-8 border-t border-slate-200">
+    <h4 className="text-base font-bold text-slate-900 mb-4">{title}</h4>
+    {children}
+  </section>
 );
 
 const ExperienceModal: React.FC<{ e: Experience; onClose: () => void }> = ({ e, onClose }) => {
@@ -151,50 +143,93 @@ const ExperienceModal: React.FC<{ e: Experience; onClose: () => void }> = ({ e, 
         <button onClick={onClose} aria-label="닫기" className="absolute top-4 right-5 text-3xl text-slate-400 hover:text-slate-800">
           &times;
         </button>
+
+        {/* 머리말 */}
         <p className="text-xs font-semibold text-[#1E40AF] mb-2">EXPERIENCE {e.no}</p>
-        <p className="text-sm text-slate-500 mb-1">
-          {e.org} · {e.program} · {e.period}
-        </p>
-        <h3 className="text-2xl font-bold text-slate-900 mb-3">{e.title}</h3>
-        <p className="text-slate-600 mb-6">{e.summary}</p>
+        <h3 className="text-2xl md:text-3xl font-bold text-slate-900 mb-5">{e.title}</h3>
+        <dl className="grid grid-cols-[56px_1fr] gap-y-1 text-sm mb-2">
+          <dt className="text-slate-500">기간</dt>
+          <dd className="text-slate-800">{e.period}</dd>
+          <dt className="text-slate-500">소속</dt>
+          <dd className="text-slate-800">{e.org} · 미래내일 일경험 인턴</dd>
+          <dt className="text-slate-500">역할</dt>
+          <dd className="text-slate-800">{e.role.replace(/^인턴 · /, "")}</dd>
+        </dl>
 
-        <figure className="rounded-lg bg-slate-50 p-4 mb-2">
-          <Figure kind={e.figure} />
-          <figcaption className="text-xs text-slate-500 mt-2">{e.figureCaption}</figcaption>
-        </figure>
+        {/* 개요 */}
+        <DetailSection title="개요">
+          <div className="text-slate-700 leading-relaxed space-y-1 mb-5">
+            {e.overview.map((o) => (
+              <p key={o}>{o}</p>
+            ))}
+          </div>
+          <div className="rounded-lg bg-slate-50 p-4">
+            <OwnerFlow steps={e.flow} />
+          </div>
+        </DetailSection>
 
-        <Block title="문제">
-          {e.problem.map((p) => (
-            <p key={p} className="mb-1">
-              {p}
-            </p>
-          ))}
-        </Block>
-        <Block title="내 범위">
-          <List items={e.scope.did} />
-          <p className="text-slate-500 mt-3 mb-1">내 범위가 아닌 것</p>
-          <List items={e.scope.notMine} />
-        </Block>
-        <Block title="방법">
-          <ol className="list-decimal ml-4 space-y-1.5">
-            {e.method.map((m) => (
-              <li key={m}>{m}</li>
+        {/* 담당 업무 */}
+        <DetailSection title="담당 업무">
+          <ol className="space-y-4">
+            {e.tasks.map((t, i) => (
+              <li key={t.title} className="flex gap-4">
+                <span className="text-[#1E40AF] font-bold w-6 shrink-0">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <p className="font-semibold text-slate-900 mb-1">{t.title}</p>
+                  <p className="text-sm text-slate-700 leading-relaxed">{t.body}</p>
+                </div>
+              </li>
             ))}
           </ol>
-        </Block>
-        <Block title="숫자">
-          <List items={e.numbers} />
-        </Block>
-        {e.aiAndMe && (
-          <Block title="AI와 나의 역할">
-            <p className="text-slate-500 mb-1">AI</p>
-            <List items={e.aiAndMe.ai} />
-            <p className="text-slate-500 mt-3 mb-1">나</p>
-            <List items={e.aiAndMe.me} />
-          </Block>
-        )}
-        <Block title="공개 범위">{e.disclosure}</Block>
-        <Block title="사용 기술">{e.stack.join(" · ")}</Block>
+          <p className="text-sm text-slate-500 mt-5">하지 않은 것: {e.notMine.join(" / ")}</p>
+          {e.figure && (
+            <figure className="rounded-lg bg-slate-50 p-4 mt-5">
+              <Figure kind={e.figure.kind} />
+              <figcaption className="text-xs text-slate-500 mt-2">{e.figure.caption}</figcaption>
+            </figure>
+          )}
+        </DetailSection>
+
+        {/* 업무 결과 */}
+        <DetailSection title="업무 결과">
+          <div className={`grid gap-3 ${e.results.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+            {e.results.map((r) => (
+              <div key={r.label} className="rounded-lg border border-slate-200 p-4">
+                <p className="text-xl font-bold text-slate-900">{r.value}</p>
+                <p className="text-xs text-slate-500 mt-1">{r.label}</p>
+              </div>
+            ))}
+          </div>
+        </DetailSection>
+
+        {/* 돌아보며 */}
+        <DetailSection title="돌아보며">
+          <div className="text-slate-700 leading-relaxed space-y-1">
+            {e.reflection.map((r) => (
+              <p key={r}>{r}</p>
+            ))}
+          </div>
+          {e.aiAndMe && (
+            <div className="grid md:grid-cols-2 gap-3 mt-5 text-sm">
+              <div className="rounded-lg bg-amber-50 p-4">
+                <p className="text-xs font-semibold text-amber-700 mb-1">AI가 한 일</p>
+                <p className="text-slate-700">{e.aiAndMe.ai}</p>
+              </div>
+              <div className="rounded-lg bg-blue-50 p-4">
+                <p className="text-xs font-semibold text-[#1E40AF] mb-1">내가 한 일</p>
+                <p className="text-slate-700">{e.aiAndMe.me}</p>
+              </div>
+            </div>
+          )}
+          <p className="text-xs text-slate-500 mt-5">{e.disclosure}</p>
+          <div className="flex flex-wrap gap-1.5 mt-4">
+            {e.stack.map((t) => (
+              <span key={t} className="text-xs px-2 py-1 rounded bg-slate-100 text-slate-600">
+                {t}
+              </span>
+            ))}
+          </div>
+        </DetailSection>
       </div>
     </div>
   );
@@ -207,7 +242,7 @@ const ExperienceSection: React.FC = () => {
       <div className="max-w-5xl mx-auto px-5 py-20">
         <SectionHead label="EXPERIENCE" title="인턴 경험" />
         <p className="text-sm text-slate-500 -mt-6 mb-8">
-          경험마다 문제, 내 범위, 방법, 숫자, AI와 나의 역할, 공개 범위를 같은 순서로 정리했습니다.
+          경험마다 개요, 담당 업무, 업무 결과, 돌아보며 순서로 정리했습니다. 단계별로 제가 한 부분과 팀·AI가 한 부분을 나눠 표시했습니다.
         </p>
         <div className="grid md:grid-cols-2 gap-5">
           {experiences.map((e) => (
