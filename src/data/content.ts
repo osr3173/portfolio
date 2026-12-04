@@ -128,8 +128,8 @@ export const experiences: Experience[] = [
     title: "금융 오픈 API 트래픽 모니터링",
     summary:
       "그룹 계열사와 고객사·협력사 사이의 API 호출을 IN·OUT으로 집계하는 조회 표를 만들고, DB·서버 로그·화면 세 지점에서 값을 대조했습니다.",
-    tags: ["값 대조", "SQL 집계", "조회 화면"],
-    metric: { value: "값 일치", label: "DB · 서버 로그 · 화면 대조 결과" },
+    tags: ["SQL 집계", "조회 화면", "정합성 검증"],
+    metric: { value: "모니터링 기능 구현", label: "계열사별 IN · OUT 호출 현황을 날짜별로 조회" },
     overview: [
       "계열사와 고객사·협력사 간 API 트래픽을 한 화면에서 확인하기 위한 관리자 조회 기능입니다.",
       "내부 정의서를 기준으로 집계 쿼리와 조회 표를 만들고, 화면에 나온 숫자가 실제 로그와 같은지 검증했습니다.",
@@ -154,16 +154,16 @@ export const experiences: Experience[] = [
         body: "건수를 누르면 해당 방향(IN 또는 OUT)의 API만 걸러 고유번호와 내용을 모달로 보여 주도록 했습니다.",
       },
       {
-        title: "DB · 로그 · 화면 값 대조",
+        title: "데이터 정합성 검증",
         body: "같은 쿼리의 DB 실행 결과, Spring Boot 로그의 계열사별 건수, 화면 값을 차례로 비교해 모두 일치하는 것을 확인했습니다.",
       },
     ],
     notMine: ["로그인 · 권한 (기존 구조를 그대로 사용)"],
     figure: { kind: "apiFlow", caption: "조회 흐름과 값을 대조한 세 지점 (다시 그린 그림)" },
     results: [
-      { value: "값 일치", label: "DB · 서버 로그 · 화면 대조 결과" },
-      { value: "날짜별 조회", label: "오늘 기준 최근 7일까지 선택" },
-      { value: "IN · OUT", label: "방향별 API 상세 모달" },
+      { value: "IN · OUT 집계", label: "계열사 × 고객사·협력사 호출 건수 조회 표" },
+      { value: "날짜별 조회 · 상세", label: "최근 7일 선택, 방향별 API 상세 모달" },
+      { value: "정합성 검증", label: "DB · 서버 로그 · 화면 값 대조" },
     ],
     reflection: [
       "DB에서 서버까지는 의도대로 집계됐지만, 그 값을 화면 표로 옮기는 구간이 백엔드 경험이 없던 저에게 가장 어려웠습니다.",
