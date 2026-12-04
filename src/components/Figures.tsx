@@ -64,8 +64,8 @@ const GapFill: React.FC = () => {
   const ruleFlags = [true, false, false, true, false, false, false];
   return (
     <svg viewBox="0 0 560 220" className="w-full h-auto" role="img" aria-label="0 채움과 위치별 기준 비교 예시">
-      <GapPanel title="1차: 빈칸을 모두 0으로" values={zeroFill} filled={zeroFlags} x0={0} />
-      <GapPanel title="2차: 빈칸 위치별 기준" values={ruleFill} filled={ruleFlags} x0={290} />
+      <GapPanel title="1차: 결측을 모두 0으로" values={zeroFill} filled={zeroFlags} x0={0} />
+      <GapPanel title="2차: 결측 위치별 기준" values={ruleFill} filled={ruleFlags} x0={290} />
       <circle cx={20} cy={205} r={4.5} fill={BLUE} />
       <text x={30} y={209} fontSize="11" fill={INK}>실제 기록</text>
       <circle cx={100} cy={205} r={4.5} fill="#fff" stroke={AMBER} strokeWidth={2} />
