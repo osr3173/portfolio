@@ -96,20 +96,24 @@ const ExperienceCard: React.FC<{ e: Experience; onOpen: () => void }> = ({ e, on
     onClick={onOpen}
     className="text-left rounded-xl border border-slate-200 bg-white p-6 hover:border-[#1E40AF] hover:shadow-md transition flex flex-col"
   >
-    <p className="text-xs font-semibold text-[#1E40AF] mb-3">EXPERIENCE {e.no}</p>
+    <p className="text-xs font-semibold text-[#1E40AF] mb-3">
+      EXPERIENCE {e.no} · {e.field}
+    </p>
     <p className="text-xs text-slate-500 mb-1">
       {e.period} · {e.org} · {e.role}
     </p>
     <h3 className="text-lg font-bold text-slate-900 mb-3">{e.title}</h3>
     <p className="text-sm text-slate-600 leading-relaxed mb-5 flex-grow">{e.summary}</p>
-    <div className="flex items-end justify-between gap-4">
-      <div>
-        <p className="text-2xl font-bold text-slate-900">{e.metric.value}</p>
-        <p className="text-xs text-slate-500">{e.metric.label}</p>
-      </div>
-      <span className="text-sm text-[#1E40AF] font-semibold shrink-0">자세히 보기 →</span>
-    </div>
-    <div className="flex flex-wrap gap-1.5 mt-5">
+    <dl className="border-t border-slate-100 pt-4 space-y-2">
+      {e.keywords.map((kw) => (
+        <div key={kw.k} className="grid grid-cols-[76px_1fr] gap-2 text-sm">
+          <dt className="text-xs text-slate-500 pt-0.5">{kw.k}</dt>
+          <dd className="font-semibold text-slate-900">{kw.v}</dd>
+        </div>
+      ))}
+    </dl>
+    <p className="text-sm text-[#1E40AF] font-semibold mt-4">자세히 보기 →</p>
+    <div className="flex flex-wrap gap-1.5 mt-4">
       {e.tags.map((t) => (
         <span key={t} className="text-xs px-2 py-1 rounded bg-slate-100 text-slate-600">
           {t}
