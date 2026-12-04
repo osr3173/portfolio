@@ -105,7 +105,7 @@ export const experiences: Experience[] = [
     },
     results: [
       { value: "49,815개", label: "참여 기록 78,329행을 기업 단위로 정리" },
-      { value: "3구간", label: "결측 위치별 처리 기준" },
+      { value: "이전 · 중간 · 이후", label: "결측 위치별로 나눈 처리 기준" },
       { value: "27,181개", label: "군집분석 입력 기업" },
     ],
     reflection: [
@@ -129,7 +129,7 @@ export const experiences: Experience[] = [
     summary:
       "그룹 계열사와 고객사·협력사 사이의 API 호출을 IN·OUT으로 집계하는 조회 표를 만들고, DB·서버 로그·화면 세 지점에서 값을 대조했습니다.",
     tags: ["값 대조", "SQL 집계", "조회 화면"],
-    metric: { value: "3지점", label: "DB · 서버 로그 · 화면 값 대조" },
+    metric: { value: "값 일치", label: "DB · 서버 로그 · 화면 대조 결과" },
     overview: [
       "계열사와 고객사·협력사 간 API 트래픽을 한 화면에서 확인하기 위한 관리자 조회 기능입니다.",
       "내부 정의서를 기준으로 집계 쿼리와 조회 표를 만들고, 화면에 나온 숫자가 실제 로그와 같은지 검증했습니다.",
@@ -154,16 +154,16 @@ export const experiences: Experience[] = [
         body: "건수를 누르면 해당 방향(IN 또는 OUT)의 API만 걸러 고유번호와 내용을 모달로 보여 주도록 했습니다.",
       },
       {
-        title: "3지점 값 대조",
+        title: "DB · 로그 · 화면 값 대조",
         body: "같은 쿼리의 DB 실행 결과, Spring Boot 로그의 계열사별 건수, 화면 값을 차례로 비교해 모두 일치하는 것을 확인했습니다.",
       },
     ],
     notMine: ["로그인 · 권한 (기존 구조를 그대로 사용)"],
     figure: { kind: "apiFlow", caption: "조회 흐름과 값을 대조한 세 지점 (다시 그린 그림)" },
     results: [
-      { value: "3지점", label: "DB · 서버 로그 · 화면 값 일치 확인" },
-      { value: "7일", label: "달력 선택 범위 (기본 오늘)" },
-      { value: "2방향", label: "IN · OUT별 API 상세 모달" },
+      { value: "값 일치", label: "DB · 서버 로그 · 화면 대조 결과" },
+      { value: "날짜별 조회", label: "오늘 기준 최근 7일까지 선택" },
+      { value: "IN · OUT", label: "방향별 API 상세 모달" },
     ],
     reflection: [
       "DB에서 서버까지는 의도대로 집계됐지만, 그 값을 화면 표로 옮기는 구간이 백엔드 경험이 없던 저에게 가장 어려웠습니다.",
@@ -243,7 +243,7 @@ export const experiences: Experience[] = [
     summary:
       "엑셀로 보던 월별 창업 통계를 대시보드로 옮기며, 브리핑 대시보드를 직접 만들고 합계가 중복으로 부풀지 않도록 집계 기준을 적용했습니다.",
     tags: ["집계 기준", "지표 선정", "Tableau · Figma"],
-    metric: { value: "4개", label: "구성안 비교로 정한 화면 구조" },
+    metric: { value: "연도별 · 월별", label: "직접 만든 브리핑 대시보드" },
     overview: [
       "2016년부터 월별로 쌓인 창업 통계를 엑셀 대신 한눈에 볼 수 있게 해 달라는 요청으로 만든 대시보드입니다.",
       "동기 인턴들과 구성안을 비교해 화면 구조를 정했고, 저는 브리핑 대시보드를 직접 만들었습니다. 나머지 화면은 Figma로 구성과 KPI를 기획했습니다.",
@@ -276,7 +276,7 @@ export const experiences: Experience[] = [
     notMine: ["성별·연령·지역 대시보드 제작 (Figma 구성과 KPI 기획만 참여)", "엑셀을 대시보드용 데이터로 바꾸는 변환 프로그램"],
     figure: { kind: "dashWire", caption: "브리핑 대시보드 화면 구성. 실제 배치를 가짜 값으로 다시 그렸습니다." },
     results: [
-      { value: "4종", label: "화면 구조 (브리핑 · 성별 · 연령 · 지역)" },
+      { value: "4개 화면", label: "브리핑 · 성별 · 연령 · 지역 구조" },
       { value: "연도별 · 월별", label: "직접 만든 브리핑 화면" },
       { value: "16개", label: "최종 대시보드 수 (팀 전체)" },
     ],

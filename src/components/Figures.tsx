@@ -130,7 +130,7 @@ const Defs = () => (
 );
 
 const ApiFlow: React.FC = () => (
-  <svg viewBox="0 0 560 210" className="w-full h-auto" role="img" aria-label="조회 흐름과 3지점 대조">
+  <svg viewBox="0 0 560 210" className="w-full h-auto" role="img" aria-label="조회 흐름과 세 지점 대조">
     <Defs />
     <Box x={0} y={20} w={120} label="관리 화면" sub="날짜 선택 · 표" tone="me" />
     <Box x={145} y={20} w={120} label="조회 API" sub="Spring Boot" />
