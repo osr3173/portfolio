@@ -167,7 +167,7 @@ export const experiences: Experience[] = [
       },
       {
         title: "데이터 정합성 검증",
-        body: "DBeaver에서 MySQL에 직접 실행한 결과, Spring Boot 터미널 로그, Vue 로그 세 곳의 값이 같은지 확인했습니다.",
+        body: "DBeaver에서 MySQL에 직접 실행한 결과, Spring Boot 터미널 로그, Vue 로그와 화면 표의 값이 모두 같은지 확인했습니다.",
       },
     ],
     notMine: ["로그인 · 권한 (기존 구조를 그대로 사용)"],
