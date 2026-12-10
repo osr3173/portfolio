@@ -196,7 +196,7 @@ const ExperienceModal: React.FC<{ e: Experience; onClose: () => void }> = ({ e, 
 
         {/* 업무 결과 */}
         <DetailSection title="업무 결과">
-          <div className={`grid gap-3 ${e.results.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+          <div className={`grid gap-3 ${e.results.length === 4 ? "grid-cols-2 lg:grid-cols-4" : e.results.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
             {e.results.map((r) => (
               <div key={r.label} className="rounded-lg border border-slate-200 p-4">
                 <p className="text-xl font-bold text-slate-900">{r.value}</p>
