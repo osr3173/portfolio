@@ -155,7 +155,7 @@ export const experiences: Experience[] = [
     tasks: [
       {
         title: "날짜 조건 집계 쿼리",
-        body: "선택한 날짜로 호출 로그를 거르고, 회사 정의 테이블과 회사 코드로 JOIN한 뒤 계열사별 IN·OUT 건수를 GROUP BY로 집계했습니다. 로그의 type 컬럼 값이 in과 out이고, 각각 들어온 요청과 나간 응답을 뜻합니다.",
+        body: "선택한 날짜로 호출 로그를 거르고, 회사 정의 테이블과 회사 코드로 JOIN한 뒤 계열사별 IN·OUT 건수를 GROUP BY로 집계했습니다. 로그의 구분 값(in, out)은 각각 들어온 요청과 나간 응답을 뜻합니다.",
       },
       {
         title: "계열사 × 고객사·협력사 조회 표",
@@ -423,11 +423,11 @@ export const profileGroups: (
   {
     label: "개발 · 데이터",
     kind: "chips",
-    items: ["Python", "pandas", "SQL · MySQL", "scikit-learn", "Matplotlib", "Tableau", "Vue.js", "Cursor"],
+    items: ["Python", "pandas", "SQL · MySQL", "scikit-learn", "Matplotlib", "Tableau", "Cursor"],
   },
   {
     label: "사용 환경 (함께 일한 환경)",
     kind: "chips",
-    items: ["Java · Spring Boot", "MyBatis", "Flask", "Celery · Redis"],
+    items: ["Vue.js", "Java · Spring Boot", "MyBatis", "Flask", "Celery · Redis"],
   },
 ];
